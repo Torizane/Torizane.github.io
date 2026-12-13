@@ -1,0 +1,20 @@
+/* The original tick marks rotate together around the center of the dial. */
+[data-framer-name="Dial"] [data-framer-name="Rotor"] {
+  transform-origin: center;
+  animation: dial-turn 80s linear infinite;
+}
+
+@keyframes dial-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+[data-framer-name="Rotor"][data-offscreen] {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-framer-name="Dial"] [data-framer-name="Rotor"] {
+    animation: none;
+  }
+}

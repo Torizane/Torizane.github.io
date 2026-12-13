@@ -1,0 +1,105 @@
+/* Distances and delays are assigned to the individual layers in each page. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready [data-reveal]:not(.revealed) {
+    opacity: 0 !important;
+    translate: 0 var(--rise);
+  }
+  .motion-ready [data-reveal] {
+    transition: opacity var(--duration) cubic-bezier(.22, 1, .36, 1) var(--delay),
+                translate var(--duration) cubic-bezier(.22, 1, .36, 1) var(--delay);
+  }
+  .motion-ready [data-reveal]:focus-within {
+    opacity: 1 !important;
+    translate: none;
+  }
+}
+
+/* The card enlarges its picture slightly. Pointing directly at the picture
+   engages the stronger zoom used by the original image layer. */
+@media (hover: hover) {
+  [data-framer-name="Project Card"] img {
+    transition: transform .5s cubic-bezier(.44, 0, .56, 1);
+  }
+  [data-framer-name="Project Card"]:hover img { transform: scale(1.04); }
+  [data-framer-name="Project Card"] [data-framer-name="Image Mask"]:hover img { transform: scale(1.1); }
+
+  nav [data-framer-name="Logo"], nav [data-framer-name="Links"] > div:has(a),
+  [data-framer-name="Social Row"] a {
+    transition: scale .4s ease-out;
+  }
+  nav [data-framer-name="Logo"]:hover, nav [data-framer-name="Links"] > div:has(a):hover,
+  [data-framer-name="Social Row"] a:hover { scale: 1.1; }
+  a:has([data-framer-name="Underline"]) { transition: opacity .25s ease-in-out; }
+  a:has([data-framer-name="Underline"]):hover { opacity: .55 !important; }
+
+  a:has(> [data-framer-name="Pill"]) :is([data-framer-name="Pill"],[data-framer-name="Mark"],p,span) {
+    transition: color .25s ease-in-out, background-color .25s ease-in-out;
+  }
+  a[data-framer-name="On Dark"]:hover {
+    --pill-hover: var(--token-WlLUtFxx0); --label-hover: var(--token-qmt0xChoh);
+    --mark-hover: var(--token-I0DO9PzVR); --slash-hover: var(--token-WlLUtFxx0);
+  }
+  a[data-framer-name="On Light"]:hover {
+    --pill-hover: var(--token-qmt0xChoh); --label-hover: var(--token-WlLUtFxx0);
+    --mark-hover: var(--token-v_KHNpuMu); --slash-hover: var(--token-qmt0xChoh);
+  }
+  a:hover > [data-framer-name="Pill"] {background-color:var(--pill-hover) !important;}
+  a:hover > [data-framer-name="Mark"] {background-color:var(--mark-hover) !important;}
+  a:hover > [data-framer-name="Pill"] :is(span,p) {color:var(--label-hover) !important;}
+  a:hover > [data-framer-name="Mark"] :is(span,p) {color:var(--slash-hover) !important;}
+
+  [data-framer-name="Nav Row"] a, [data-framer-name="Nav Row"] a * {
+    transition: background-color .25s ease-in-out, color .25s ease-in-out;
+  }
+  [data-framer-name="Nav Row"] a:hover { background:var(--token-qmt0xChoh) !important; }
+  [data-framer-name="Nav Row"] a:hover :is(h3,h6,span) {color:var(--token-WlLUtFxx0) !important;}
+  button[type="submit"]:hover {background-color:var(--token-I0DO9PzVR) !important;}
+}
+
+/* Two-bar toggle and expanding navigation panel at the phone breakpoint. */
+@media (max-width: 809.98px) {
+  nav[data-framer-name="Phone"] summary {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    font-size: 0;
+  }
+  nav[data-framer-name="Phone"] summary::before,
+  nav[data-framer-name="Phone"] summary::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 18px;
+    width: 20px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform .25s ease-in-out;
+  }
+  nav[data-framer-name="Phone"] summary::after { top: 24px; }
+  nav details[open] summary::before {transform:translateY(3px) rotate(45deg);}
+  nav details[open] summary::after {transform:translateY(-3px) rotate(-45deg);}
+  nav[data-framer-name="Phone"] details ul {
+    right: -20px;
+    top: 54px;
+    margin: 0;
+    width: 100vw;
+    background: var(--token-qmt0xChoh);
+    transform-origin: top;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    nav details[open] ul {animation: open-phone-menu .3s ease-out;}
+    @keyframes open-phone-menu {
+      from {opacity: 0; clip-path: inset(0 0 100%);}
+      to {opacity: 1; clip-path: inset(0);}
+    }
+  }
+}
+
+@media (hover: hover) {
+.framer-OZOmc.framer-v-d8e7lm:hover .framer-1jbmyly{--text-truncation-display-inline-for-safari-16:unset;--text-truncation-display-none-for-safari-16:unset;--text-truncation-line-break-for-safari-16:unset;-webkit-box-orient:unset;-webkit-line-clamp:unset;display:flex}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
